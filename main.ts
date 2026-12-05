@@ -4,13 +4,13 @@
 // $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
 // same bytes on every run.
 //
-// The roast: full bars, zero internet — a motivational poster, not a
-// network, that only works if you stand in the corner like a suspect.
+// The roast: the Wi-Fi drops every time the microwave runs — dinner
+// and the internet take turns like divorced parents sharing custody.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "My Wi-Fi has full bars and zero internet — it's a motivational poster, not a network: all signal, no delivery, and it only works if I stand in the corner like a suspect.";
+  "My Wi-Fi drops every time the microwave runs, so dinner and the internet take turns like divorced parents sharing custody of me.";
 
 type Problem = string;
 

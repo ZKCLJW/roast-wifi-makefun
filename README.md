@@ -6,14 +6,12 @@ writes a single roast to `/output/entry.txt` — nothing else.
 
 ## The roast
 
-> My Wi-Fi has full bars and zero internet — it's a motivational
-> poster, not a network: all signal, no delivery, and it only works if
-> I stand in the corner like a suspect.
+> My Wi-Fi drops every time the microwave runs, so dinner and the
+> internet take turns like divorced parents sharing custody of me.
 
-Why this line: the burn is the gap between the bars and the internet —
-the router lies about full signal while delivering nothing, and the
-only fix is standing in one corner of the flat like a suspect under
-interrogation.
+Why this line: the burn is the custody battle — the microwave and the
+internet cannot share the flat, so dinner and the Wi-Fi take turns and
+the owner is the one caught in the middle.
 
 The program also guards the brief itself: it checks the line is one
 sentence of 1–180 characters and that it roasts the Wi-Fi before it
@@ -23,7 +21,7 @@ writes anything.
 
 ```sh
 mkdir -p out
-MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (169 characters)
+MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (128 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the
