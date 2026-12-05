@@ -1,58 +1,57 @@
 // One Line, No Mercy: Roast Your Wi-Fi — entry program.
 //
-// Writes exactly one roast to /output/entry.txt (or to the directory
-// $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
-// same bytes on every run.
+// The program writes exactly one roast to /output/entry.txt (or to
+// the directory MAKEFUN_OUTPUT_DIR names). Node standard library
+// only, no network, the same bytes every run.
 //
-// The roast: the Wi-Fi drops every time the microwave runs — dinner
-// and the internet take turns like divorced parents sharing custody.
+// The roast: the Wi-Fi drops every time the microwave runs, so dinner
+// and the internet take turns like divorced parents sharing custody
+// of the owner.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join as joinPath } from "node:path";
 
-const LINE =
+const ROAST =
   "My Wi-Fi drops every time the microwave runs, so dinner and the internet take turns like divorced parents sharing custody of me.";
 
-type Problem = string;
-
-function validate(text: string): Problem[] {
-  const problems: Problem[] = [];
-  const chars = [...text].length;
-  if (chars < 1 || chars > 180) {
-    problems.push(`entry must be 1..180 characters, got ${chars}`);
+function checkRoast(text: string): string[] {
+  const issues: string[] = [];
+  const size = Array.from(text).length;
+  if (size < 1 || size > 180) {
+    issues.push(`a roast must be 1-180 characters; this one is ${size}`);
   }
-  if (text.trim().length === 0) {
-    problems.push("entry must not be only whitespace");
+  if (text.trim() === "") {
+    issues.push("a roast must not be blank");
   }
-  if (text.includes("\n") || text.includes("\r")) {
-    problems.push("entry must be a single line");
+  if (/[\r\n]/.test(text)) {
+    issues.push("a roast must be a single line");
   }
-  const endings = (text.match(/[.!?]/g) ?? []).length;
-  if (endings !== 1 || !/[.!?]$/.test(text)) {
-    problems.push("entry must be exactly one sentence");
+  const ends = (text.match(/[.!?]/g) ?? []).length;
+  if (ends !== 1 || !/[.!?]$/.test(text)) {
+    issues.push("a roast must be exactly one sentence");
   }
-  if (!/Wi-Fi/i.test(text)) {
-    problems.push("entry must roast the Wi-Fi");
+  if (!/wi-fi/i.test(text)) {
+    issues.push("the roast has to be aimed at the Wi-Fi");
   }
-  return problems;
+  return issues;
 }
 
-function main(): void {
-  const problems = validate(LINE);
-  if (problems.length > 0) {
-    throw new Error(`invalid entry: ${problems.join("; ")}`);
+function writeRoast(): void {
+  const issues = checkRoast(ROAST);
+  if (issues.length > 0) {
+    throw new Error(`roast rejected: ${issues.join("; ")}`);
   }
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, "entry.txt");
-  writeFileSync(outPath, LINE, "utf8");
-  // Round-trip check: what landed on disk must be exactly the text
-  // that passed validation — a partial write must fail loudly here
-  // rather than ship a truncated entry to the judge.
-  const onDisk = readFileSync(outPath, "utf8");
-  if (onDisk !== LINE) {
-    throw new Error("entry.txt on disk differs from the validated text");
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(dir, { recursive: true });
+  const target = joinPath(dir, "entry.txt");
+  writeFileSync(target, ROAST, "utf8");
+  // Read the file back: what is on disk must be the roast that was
+  // checked, word for word. A partial write has to fail here, not
+  // travel to the judge as a broken entry.
+  const saved = readFileSync(target, "utf8");
+  if (saved !== ROAST) {
+    throw new Error("entry.txt on disk is not the roast that was checked");
   }
-  console.log(`wrote entry.txt (${[...LINE].length} characters)`);
+  console.log(`wrote entry.txt (${Array.from(ROAST).length} characters)`);
 }
 
-main();
+writeRoast();
